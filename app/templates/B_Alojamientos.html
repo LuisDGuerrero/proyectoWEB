@@ -1,0 +1,32 @@
+{% extends "H_base.html" %}
+
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/BC_Alojamientos.css') }}">
+{% endblock %}
+
+{% block content %}
+<div>
+    <a href="{{ url_for('F_home') }}" class="btn-volver">← Volver al inicio</a>
+
+    <form method="POST" novalidate>
+        <p class="presupuesto">{{ form.presupuestoMax.label }} {{ form.presupuestoMax() }}</p>
+        {% for e in form.presupuestoMax.errors %}<span>{{ e }}</span>{% endfor %}
+        <p class="tipo">{{ form.tipo.label }} {{ form.tipo() }}</p>
+        <p class="desayuno">{{ form.desayuno() }} {{ form.desayuno.label }}</p>
+        <p class="mascotas">{{ form.mascotas() }} {{ form.mascotas.label }}</p>
+        {{ form.buscar() }}
+    </form>
+</div>
+
+
+{% if resultados is not none %}
+    {% if resultados %}
+        {% for item in resultados %}
+            <a href="{{ url_for('F_hotelsDetails', id=item.id) }}" class="lista">{{ item.Nombre }}</a>
+        {% endfor %}
+    {% else %}
+        <p class="sin_Resultados">No hay alojamientos que cumplan tus criterios.</p>
+    {% endif %}
+{% endif %}
+
+{% endblock %}

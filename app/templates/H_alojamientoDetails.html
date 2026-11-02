@@ -1,0 +1,42 @@
+<!-- extinde la pagina Principal -->
+{% extends "H_base.html" %}
+
+<!-- Cambia la Hoja de Estilos -->
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/C_alojamientoDetails.css') }}">
+{% endblock %}
+
+<!-- Inicio Contenido -->
+{% block content %}
+
+<div class="Contenedor-Fichas">
+    <div class="Fichas-Alojamientos">
+        <h1>{{ alojamiento.Nombre }}</h1>
+        <div class="info-Fichas">
+            <p><strong>Tipo: </strong>{{ alojamiento.Tipo }}</p>
+            <p><strong>Precio: </strong>{{ alojamiento.Precio }} € por noche</p>
+            <p><strong>Desayuno Incluido? </strong>{{ 'Si' if alojamiento.Desayuno else 'No' }}</p>
+            <p><strong>Admiten Mascotas? </strong>{{ 'Si' if alojamiento.AdmiteMascotas else 'No' }}</p>
+
+            {% if alojamiento.Categoria %}
+                <p class="categoria"><strong>Categoria: </strong>{{ alojamiento.Categoria }} Estrellas</p>
+            {% endif %}
+
+            {% if alojamiento.ServiciosAdicionales %}
+                <p class="consejo"><strong>Servicios Adicionales: </strong>{{ alojamiento.ServiciosAdicionales }}</p>
+            {% endif %}
+        </div>
+    </div>
+    <div id="imgHoteles">
+        {% if alojamiento.imagen %}
+            <img src="{{ url_for('static', filename='img/' + alojamiento.imagen) }}" alt="{{ alojamiento.Nombre }}">
+        {% endif %}
+        {% if destino %}
+            <a href="{{ url_for('F_destinyDetails', id=destino.id) }}" class="btn-destino"><strong>Ver guía completa de {{ destino.Destino | replace("-", " ") }}</strong></a>
+        {% endif %}
+        <a href="{{ url_for('F_hotels') }}" class="btn-volver"><strong>← Volver al listado</strong></a>
+    </div>
+</div>
+
+{% endblock %}
+<!-- Fin Contenido -->

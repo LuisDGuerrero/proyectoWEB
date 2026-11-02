@@ -1,0 +1,131 @@
+/* ===== Ficha ===== */
+.Contenedor-Fichas {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(145deg, #c7dcf5, #bbd2ec);
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 950px;
+    margin: 40px auto;
+    color: #1a1a1a;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Area de texto e informacion */
+.Fichas-Actividades {
+    flex: 1.2;
+}
+
+.Fichas-Actividades h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #0d253f;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(13, 37, 63, 0.15);
+}
+
+.info-Fichas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.info-Fichas p {
+    margin: 0;
+}
+
+.info-Fichas strong {
+    color: #0d253f;
+}
+
+.incluye,
+.esfuerzo,
+.minima,
+.maxima {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(4px);
+    padding: 14px 18px;
+    border-left: 4px solid #0d253f;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-style: italic;
+    color: #2c3e50;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Area de la imagen y los botones */
+#imgActivity {
+    flex: 0.9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#imgActivity img {
+    width: 100%;
+    max-width: 400px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#imgActivity img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Botones ===== */
+.btn-volver {
+    display: inline-block;
+    background-color: #2df279;
+    color: #064e21;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(45, 242, 121, 0.3);
+    transition: all 0.25s ease;
+}
+
+.btn-volver:hover {
+    background-color: #25d468;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(45, 242, 121, 0.45);
+}
+
+.btn-volver:active {
+    transform: translateY(0);
+}
+
+/* "Ver guia completa de ..." (azul oscuro para distinguirlo del verde) */
+.btn-destino {
+    display: inline-block;
+    background-color: #0d253f;
+    color: #ffffff;
+    text-align: center;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(13, 37, 63, 0.3);
+    transition: all 0.25s ease;
+}
+
+.btn-destino:hover {
+    background-color: #16406b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(13, 37, 63, 0.45);
+}
+
+.btn-destino:active {
+    transform: translateY(0);
+}

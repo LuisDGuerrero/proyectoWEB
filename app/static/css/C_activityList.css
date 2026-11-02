@@ -1,0 +1,56 @@
+.bloque-ciudad {
+    background-size: cover;
+    background-position: center;
+    padding: 20px 30px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.bloque-ciudad.kioto {
+    background-image: linear-gradient(rgba(187, 210, 236, 0.65), rgba(187, 210, 236, 0.65)), url('../img/kioto.jpg');
+}
+
+.bloque-ciudad.zanzibar {
+    background-image: linear-gradient(rgba(187, 210, 236, 0.65), rgba(187, 210, 236, 0.65)), url('../img/zanzibar.jpg');
+}
+
+.bloque-ciudad.playa-del-carmen {
+    background-image: linear-gradient(rgba(187, 210, 236, 0.65), rgba(187, 210, 236, 0.65)), url('../img/playaDelCarmen.jpg');
+}
+
+.bloque-ciudad h2 {
+    color: #0d253f;
+    margin-top: 0;
+    border-bottom: 2px solid rgba(13, 37, 63, 0.2);
+    padding-bottom: 8px;
+    font-size: 22px;
+}
+
+.lista-ciudades {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 10px 0 0 0;
+}
+
+.lista-ciudades li {
+    font-size: 18px;
+    margin: 8px 0;
+    color: #1a1a1a;
+}
+
+.enlace-actividad {
+    text-decoration: none;
+}
+
+.lugar {
+    font-weight: bold;
+    color: #0d253f;
+}
+
+.lugar:hover {
+    text-decoration: underline;
+}

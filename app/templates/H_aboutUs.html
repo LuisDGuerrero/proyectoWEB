@@ -1,0 +1,41 @@
+<!-- extinde la pagina Principal -->
+{% extends "H_base.html" %}
+
+<!-- Cambia la Hoja de Estilos -->
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/C_aboutUs.css') }}">
+{% endblock %}
+
+<!-- Inicio Contenido -->
+{% block content %}
+    <div class="nosotros">
+        <div class="nosotros-contenido">
+            <h1>Sobre Nosotros</h1>
+            <section id="presentacion">
+                <p>
+                    En Tu Viaje a Medida nos orgullecemos de cumplir con las expectativas de nuestros usuarios desde
+                    nuestros cimientos hasta ahora pudiendo mejorar y ampliar las experiencias hacia nuevas aventuras.
+                    <br><br>
+                    Nos enfocamos en brindarte la mejor asistencia y te acompañamos en todo tu proceso desde que entras a
+                    la pagina hasta que terminas tu aventura puedes contactar a nuetros asesores para cualquier duda,
+                    inquietud, asistencia, queja o comentario que deseses q tengamos en cuanta.
+                    <br><br>
+                    Operativos desde 2026 Gracias a nuestro gran equipo Conformado principalmente por nuestro informatico
+                    Luis Angel Diaz Guerrero
+                </p>
+            </section>
+            <div class="bloque-contacto">
+                <p><strong>Teléfono:</strong> 634 62 75 82</p>
+                <p><strong>Dirección:</strong> Carretera General TF-66 180</p>
+            </div>
+            <div class="bloque-horario">
+                <p><strong>Horario de atención:</strong> Lunes a Viernes de 9:00 a 18:00</p>
+            </div>
+        </div>
+        <div id="asesores">
+            <img src="{{ url_for('static', filename='img/Asesores.jpg') }}" alt="Asesores">
+        </div>
+    </div>
+
+{% endblock %}
+<!-- Fin Contenido -->
