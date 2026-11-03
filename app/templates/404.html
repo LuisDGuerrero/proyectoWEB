@@ -1,0 +1,22 @@
+{% extends "H_base.html" %}
+
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/404.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="seccion-bienvenida-contenedor">
+    <section id="bienvenida">
+        <h1>Vaya, este viaje no existe</h1>
+        <p>
+            Lo sentimos, el contenido que buscas no está disponible en nuestro catálogo
+            o la dirección no es correcta.
+        </p>
+        <a href="{{ url_for('F_home') }}" class="btn-volver"><strong>← Volver al inicio</strong></a>
+    </section>
+    <div id="imagen-confianza">
+        <img src="{{ url_for('static', filename='img/tuViajeAMedida.png') }}" alt="Tu Viaje a Medida">
+    </div>
+</div>
+
+{% endblock %}

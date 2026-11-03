@@ -1,0 +1,60 @@
+.nosotros {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+    background-color: #BBD2EC;
+    padding: 40px;
+    border-radius: 12px;
+    max-width: 1000px;
+    margin: 40px auto;
+    color: #1a1a1a;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    font-family: "Roboto", Arial, sans-serif;
+}
+
+.nosotros-contenido {
+    flex: 1.3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.nosotros-contenido h1 {
+    font-size: 40px;
+    color: #0d253f;
+    margin: 0;
+}
+
+#presentacion p {
+    line-height: 1.6;
+    margin: 0;
+}
+
+.bloque-contacto,
+.bloque-horario {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
+.bloque-contacto p,
+.bloque-horario p {
+    margin: 4px 0;
+}
+
+#asesores {
+    flex: 0.9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#asesores img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}

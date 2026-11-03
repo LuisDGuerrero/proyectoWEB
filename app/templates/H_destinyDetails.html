@@ -1,0 +1,65 @@
+{% extends "H_base.html" %}
+
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/C_destinyDetails.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="Contenedor-Fichas">
+    <div class="Fichas-Destinos">
+        <h1>{{ destino.Destino | replace("-", " ") }}</h1>
+        <div class="info-Fichas">
+            <p><strong>País: </strong>{{ pais }}</p>
+            <p><strong>Entorno: </strong>{{ destino.Entorno }}</p>
+            <p><strong>Temporada Alta: </strong>{{ destino.TemporadaAlta }}</p>
+            <p><strong>Visado Requerido? </strong>{{ 'Si' if destino.VisadoRequerido else 'No' }}</p>
+
+            {% if destino.Consejo %}
+                <p class="consejo"><strong>Consejo: </strong>{{ destino.Consejo }}</p>
+            {% endif %}
+        </div>
+    </div>
+    <div id="imgDestinos">
+        {% if destino.imagen %}
+            <img src="{{ url_for('static', filename='img/' + destino.imagen) }}" alt="{{ destino.Destino }}">
+        {% endif %}
+        <a href="{{ url_for('F_destinys') }}" class="btn-volver"><strong>← Volver al listado</strong></a>
+    </div>
+</div>
+
+<div class="relacionados">
+    <div class="bloque-relacionado">
+        <h2>Alojamientos disponibles</h2>
+        {% if alojamientos %}
+            <ul>
+                {% for a in alojamientos %}
+                    <li>
+                        <a href="{{ url_for('F_hotelsDetails', id=a.id) }}">{{ a.Nombre }}</a>
+                        ({{ a.Tipo }}) - {{ a.Precio }} €/noche
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="sin_Resultados">Todavía no tenemos alojamientos contratados en este destino.</p>
+        {% endif %}
+    </div>
+
+    <div class="bloque-relacionado">
+        <h2>Actividades disponibles</h2>
+        {% if actividades %}
+            <ul>
+                {% for act in actividades %}
+                    <li>
+                        <a href="{{ url_for('F_activityDetails', id=act.id) }}">{{ act.Nombre }}</a>
+                        ({{ act.Duracion }} h) - {{ act.Precio }} €/persona
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="sin_Resultados">Todavía no ofrecemos actividades en este destino.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

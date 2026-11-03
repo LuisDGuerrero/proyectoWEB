@@ -1,0 +1,150 @@
+body {
+    font-family: "Roboto", Arial, sans-serif;
+    background-color: #004f92;
+}
+
+header {
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    background-color: #002A7C;
+    text-align: center;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+li {
+    list-style: none;
+}
+
+#head-nav ul {
+    display: flex;
+    gap: 100px;
+    justify-content: center;
+    font-size: 20px;
+}
+
+#head-nav ul li {
+    transition: filter 0.3s ease;
+}
+
+#head-nav ul li:hover {
+    filter: brightness(0.50);
+}
+
+#aboutUs ul {
+    text-align: center;
+    background-color: #3E77B6;
+    border-radius: 20px;
+    padding: 10px;
+    font-size: 15px;
+}
+
+#aboutUs ul {
+    transition: filter 0.3s ease;
+}
+
+#aboutUs ul:hover {
+    filter: brightness(1.50);
+}
+
+.seccion-bienvenida-contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+
+#bienvenida {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 20px;
+    padding: 25px 40px;
+    font-size: 16px;
+    flex: 1;
+}
+
+
+#imagen-confianza img {
+    max-width: 280px;
+    height: auto;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+#info ul {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+}
+
+#info button {
+    width: 300px;
+    height: 350px;
+    border: 2px solid white;
+    border-radius: 15px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+}
+
+#info button a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+#info li:nth-child(1) button {
+    background-image: url(../img/Destinos.png);
+}
+
+#info li:nth-child(2) button {
+    background-image: url(../img/Alojamientos.jpg);
+}
+
+#info li:nth-child(3) button {
+    background-image: url(../img/Actividades.jpg);
+}
+
+#info li button {
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+#info li button:hover {
+    filter: brightness(0.75);
+    transform: translateY(-5px);
+}
+
+footer {
+    font-size: 10px;
+    font-weight: bold;
+    color: white;
+    background-color: #002A7C;
+    text-align: center;
+    border-radius: 20px;
+    padding: 20px;
+}

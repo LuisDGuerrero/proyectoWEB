@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Viaje a Medida</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/C_home.css') }}">
+    {% block estilos_extra %}{% endblock %}
+</head>
+
+<body>
+    <header> <a href="{{ url_for('F_home') }}">Tu Viaje a Medida</a></header>
+    <nav id="head-nav">
+        <ul>
+            <li>
+                <a href="{{ url_for('F_explorador') }}">Explorador de Destinos</a>
+            </li>
+            <li>
+                <a href="{{ url_for('F_comparador') }}">Comparador de Alojamientos</a>
+            </li>
+            <li>
+                <a href="{{ url_for('F_asistente') }}">Asistente de Viaje a Medida</a>
+            </li>
+        </ul>
+    </nav>
+
+    <nav id="aboutUs">
+        <ul>
+            <li>
+                <a href="{{ url_for('F_ourInfo') }}">Sobre Nosotros</a>
+            </li>
+        </ul>
+    </nav>
+    
+    {% block content %}
+
+    <div class="seccion-bienvenida-contenedor">
+        <section id="bienvenida">
+            <p>
+                Bienvenidos A Tu Viaje a Medida, En este Sitio Web Podras elegeir entre gran variedad de Destinos,
+                Elegir tu
+                Hospedaje ideal, Participar en las grandes y divertidas Actividades que ya estan incluidas; Si tienes
+                dudas
+                puedes Comunicarte con nuestros confiables Asesores que se aseguraran de Brindarles la mejor experiencia
+            </p>
+        </section>
+        <div id="imagen-confianza">
+            <img src="{{ url_for('static', filename='img/tuViajeAMedida.png') }}" alt="Asesores de confianza">
+        </div>
+    </div>
+    <section id="info">
+        <ul>
+            <li>
+                <button>
+                    <a href="{{ url_for('F_destinys') }}">{{ destinos }} Destinos</a>
+                </button>
+            </li>
+            <li>
+                <button>
+                    <a href="{{ url_for('F_hotels') }}">{{ alojamientos }} Alojamientos</a>
+                </button>
+            </li>
+            <li>
+                <button>
+                    <a href="{{ url_for('F_activitys') }}">{{ actividades }} Actividades</a>
+                </button>
+            </li>
+        </ul>
+    </section>
+
+    {% endblock %}
+
+    <footer>
+        <p>Proyecto WEB: Portal de Catalogo y Asesoramineto "Tu Viaje a Medida"</p>
+    </footer>
+</body>
+
+</html>

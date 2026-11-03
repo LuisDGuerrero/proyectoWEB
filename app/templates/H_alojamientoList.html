@@ -1,0 +1,36 @@
+<!-- extinde la pagina Principal -->
+{% extends "H_base.html" %}
+
+<!-- Cambia la Hoja de Estilos -->
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/C_alojamientoList.css') }}">
+{% endblock %}
+
+<!-- Inicio Contenido -->
+{% block content %}
+    <div class="contenedor-destinos">
+
+        <!-- Cada "grupo" es una ciudad con sus alojamientos -->
+        {% for grupo in grupos %}
+
+            <!-- El "| lower" de la clase se queda con guiones: el CSS depende de ellos -->
+            <div class="bloque-ciudad {{ grupo.ciudad | lower }}">
+                <h2>{{ grupo.ciudad | replace("-", " ") }}</h2>
+                <ul class="lista-ciudades">
+
+                    {% for item in grupo.alojamientos %}
+                        <li>
+                            <a href="{{ url_for('F_hotelsDetails', id=item.id) }}" class="enlace-destino">
+                                <span class="lugar">{{ item.Nombre }}</span>
+                                <span class="tipo">({{ item.Tipo }})</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+
+                </ul>
+            </div>
+
+        {% endfor %}
+    </div>
+{% endblock %}
+<!-- Fin Contenido -->

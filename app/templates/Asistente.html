@@ -1,0 +1,37 @@
+{% extends "H_base.html" %}
+
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/asistente.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div>
+    <a href="{{ url_for('F_home') }}" class="btn-volver">← Volver al inicio</a>
+
+    <form method="POST" novalidate>
+        <p>{{ form.entorno.label }} {{ form.entorno() }}</p>
+        <p>{{ form.sinVisado() }} {{ form.sinVisado.label }}</p>
+        <p>{{ form.tipo.label }} {{ form.tipo() }}</p>
+        <p>{{ form.presupuestoMax.label }} {{ form.presupuestoMax() }}</p>
+        {% for e in form.presupuestoMax.errors %}<span>{{ e }}</span>{% endfor %}
+        <p>{{ form.desayuno() }} {{ form.desayuno.label }}</p>
+        {{ form.buscar() }}
+    </form>
+</div>
+
+{% if resultados is not none %}
+    {% if resultados %}
+        {% for r in resultados %}
+            <p class="resultado-card">
+                <a href="{{ url_for('F_destinyDetails', id=r.destino.id) }}" class="resultado-link">{{ r.destino.Destino | replace("-", " ") }}</a>
+                <a href="{{ url_for('F_hotelsDetails', id=r.alojamiento.id) }}" class="resultado-link">{{ r.alojamiento.Nombre }}</a>
+                <span class="resultado-info">({{ r.alojamiento.Tipo }}) - {{ r.alojamiento.Precio }} €/noche</span>
+            </p>
+        {% endfor %}
+    {% else %}
+        <p class="sin_Resultados">No hay combinaciones que cumplan todos tus criterios.</p>
+    {% endif %}
+{% endif %}
+
+{% endblock %}

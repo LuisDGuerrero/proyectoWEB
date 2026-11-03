@@ -1,0 +1,48 @@
+<!-- extinde la pagina Principal -->
+{% extends "H_base.html" %}
+
+<!-- Cambia la Hoja de Estilos -->
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/C_activityDetails.css') }}">
+{% endblock %}
+
+<!-- Inicio Contenido -->
+{% block content %}
+
+<div class="Contenedor-Fichas">
+    <div class="Fichas-Actividades">
+        <h1>{{ actividad.Nombre }}</h1>
+        <div class="info-Fichas">
+            <p><strong>Duracion: </strong>{{ actividad.Duracion }} Horas</p>
+            <p><strong>Precio: </strong>{{ actividad.Precio }} € por persona</p>
+
+            {% if actividad.Incluido %}
+                <p class="incluye"><strong>Incluido: </strong>{{ actividad.Incluido }}</p>
+            {% endif %}
+
+            {% if actividad.EsfuerzoFisico %}
+                <p class="esfuerzo"><strong>Nivel de Esfuerzo: </strong>{{ actividad.EsfuerzoFisico }}</p>
+            {% endif %}
+
+            {% if actividad.EdadMinima %}
+                <p class="minima"><strong>Edad Minima: </strong>{{ actividad.EdadMinima }} años</p>
+            {% endif %}
+
+            {% if actividad.EdadMaxima %}
+                <p class="maxima"><strong>Edad Maxima: </strong>{{ actividad.EdadMaxima }} años</p>
+            {% endif %}
+        </div>
+    </div>
+    <div id="imgActivity">
+        {% if actividad.imagen %}
+            <img src="{{ url_for('static', filename='img/' + actividad.imagen) }}" alt="{{ actividad.Nombre }}">
+        {% endif %}
+        {% if destino %}
+            <a href="{{ url_for('F_destinyDetails', id=destino.id) }}" class="btn-destino"><strong>Ver guía completa de {{ destino.Destino | replace("-", " ") }}</strong></a>
+        {% endif %}
+        <a href="{{ url_for('F_activitys') }}" class="btn-volver"><strong>← Volver al listado</strong></a>
+    </div>
+</div>
+
+{% endblock %}
+<!-- Fin Contenido -->

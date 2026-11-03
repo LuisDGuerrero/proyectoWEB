@@ -1,0 +1,178 @@
+/* ===== Boton volver ===== */
+.btn-volver {
+    display: block;
+    width: 500px;
+    box-sizing: border-box;
+    margin: 0 auto 1.2rem auto;
+    text-align: center;
+    background-color: #2df279;
+    color: #064e21;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(45, 242, 121, 0.3);
+    transition: all 0.25s ease;
+}
+
+.btn-volver:hover {
+    background-color: #25d468;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(45, 242, 121, 0.45);
+}
+
+.btn-volver:active {
+    transform: translateY(0);
+}
+
+/* ===== Formulario ===== */
+form {
+    width: 500px;
+    box-sizing: border-box;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+form p {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+form input[type="text"],
+form input[type="number"],
+form select {
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fff;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* Checkboxes (sin visado y desayuno) */
+form p:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+form input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: #007bff;
+    cursor: pointer;
+}
+
+/* Mensajes de error */
+form span {
+    color: #d9534f;
+    font-size: 0.85rem;
+    margin-top: -0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Boton de busqueda */
+form input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 0.5rem;
+}
+
+form input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+form input[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* ===== Resultados (destino + alojamiento) ===== */
+.resultado-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
+    width: 500px;
+    box-sizing: border-box;
+    margin: 0.8rem auto;
+    padding: 1rem 1.2rem;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    color: #495057;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.resultado-card:hover {
+    background-color: #f1f7ff;
+    border-color: #007bff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.1);
+}
+
+.resultado-link {
+    color: #007bff;
+    font-weight: 600;
+}
+
+.resultado-link:hover {
+    text-decoration: underline;
+}
+
+/* Flecha entre el destino y el alojamiento */
+.resultado-link:first-of-type::after {
+    content: "→";
+    margin-left: 0.6rem;
+    color: #666;
+    font-weight: 400;
+}
+
+/* Tipo y precio en su propia linea */
+.resultado-info {
+    flex-basis: 100%;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Mensaje cuando no hay resultados */
+.sin_Resultados {
+    width: 500px;
+    box-sizing: border-box;
+    margin: 1rem auto;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(4px);
+    padding: 14px 18px;
+    border-left: 4px solid #0d253f;
+    border-radius: 6px;
+    font-style: italic;
+    color: #2c3e50;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,34 @@
+<!-- extinde la pagina Principal -->
+{% extends "H_base.html" %}
+
+<!-- Cambia la Hoja de Estilos -->
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/C_destinyList.css') }}">
+{% endblock %}
+
+<!-- Inicio Contenido -->
+{% block content %}
+    <div class="contenedor-destinos">
+
+        <!-- "grupos" es la lista que preparo Python. Cada "grupo" es un pais con sus destinos -->
+        {% for grupo in grupos %}
+            <div class="bloque-pais {{ grupo.pais | lower }}">
+                <h2>{{ grupo.pais }}</h2>
+                <ul class="lista-destinos">
+
+                    <!-- Los destinos de ese pais -->
+                    {% for item in grupo.destinos %}
+                        <li>
+                            <a href="{{ url_for('F_destinyDetails', id=item.id) }}" class="enlace-destino">
+                                <span class="lugar">{{ item.Destino | replace("-", " ") }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+
+                </ul>
+            </div>
+        {% endfor %}
+
+    </div>
+{% endblock %}
+<!-- Fin Contenido -->

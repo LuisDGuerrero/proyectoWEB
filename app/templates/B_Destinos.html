@@ -1,0 +1,29 @@
+{% extends "H_base.html" %}
+
+{% block estilos_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/BC_Destinos.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div>
+    <a href="{{ url_for('F_home') }}" class="btn-volver">← Volver al inicio</a>
+
+    <form method="POST" novalidate>
+        <p class="entorno">{{ form.entorno.label }} {{ form.entorno() }}</p>
+        <p class="visado">{{ form.sinVisado() }} {{ form.sinVisado.label }}</p>
+        {{ form.buscar() }}
+    </form>
+</div>
+
+{% if resultados is not none %}
+    {% if resultados %}
+        {% for item in resultados %}
+            <a href="{{ url_for('F_destinyDetails', id=item.id) }}" class="lista">{{ item.Destino | replace("-", " ") }}</a>
+        {% endfor %}
+    {% else %}
+        <p class="sin_Resultados">No hay Destinos que cumplan tus criterios.</p>
+    {% endif %}
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,79 @@
+.seccion-bienvenida-contenedor {
+    max-width: 900px;
+    margin: 4rem auto;
+    padding: 2.5rem;
+    background-color: #f9f9f9;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+/* Anula el efecto cristal que #bienvenida hereda de C_home.css */
+#bienvenida {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+#bienvenida h1 {
+    font-size: 2rem;
+    color: #1a252f;
+    margin: 0;
+    line-height: 1.2;
+}
+
+#bienvenida p {
+    font-size: 1rem;
+    color: #555;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.btn-volver {
+    display: inline-block;
+    width: fit-content;
+    background-color: #2df279;
+    color: #064e21;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(45, 242, 121, 0.3);
+    transition: all 0.25s ease;
+    margin-top: 0.5rem;
+}
+
+.btn-volver:hover {
+    background-color: #25d468;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(45, 242, 121, 0.45);
+}
+
+.btn-volver:active {
+    transform: translateY(0);
+}
+
+#imagen-confianza {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#imagen-confianza img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.06));
+}
